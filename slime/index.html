@@ -1,0 +1,33 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>脆脆泥 · 橘子捏捏屋</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+body{margin:0;--bg:#dfd6fc;--ink:#51356f;--pop:#8760ce;color:var(--ink);background:radial-gradient(ellipse at 50% 40%,#fffdf9,var(--bg) 82%);font:600 16px system-ui;overflow:hidden}
+body:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff3 50%,transparent 50%),linear-gradient(#fff3 50%,transparent 50%);background-size:48px 48px;mask-image:linear-gradient(90deg,black,transparent 44%,black)}
+main{position:relative;max-width:650px;margin:auto;height:100dvh;text-align:center;padding: max(16px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center}
+header{display:flex;width:100%;align-items:center;gap:9px}header b{margin-right:auto;letter-spacing:2px}
+button{cursor:pointer;color:inherit;font:inherit;background:#fffc;border:2px solid white;border-radius:30px;box-shadow:0 4px 0 #56326618,0 5px 14px #593d7310;transition:.2s}
+header button{height:41px;width:41px;display:grid;place-items:center}button:active{transform:translateY(3px)}svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:clamp(27px,5vh,48px);margin:0;letter-spacing:2px;text-shadow:0 3px white}small{font: bold italic 14px Georgia;letter-spacing:2px;display:block;margin:2vh auto .45vh;color:var(--pop)}
+#stage{flex:1;width:100%;position:relative;min-height:0;display:grid;place-items:center}
+canvas{position:absolute;touch-action:none;cursor:grab;width:min(109%,61dvh);aspect-ratio:1;z-index:1}canvas:active{cursor:grabbing}
+#stage:before{content:'';position:absolute;width:min(94%,53dvh);aspect-ratio:1.22;border-radius:50%;background:radial-gradient(ellipse,#fff 47%,#f9effa 63%,#fffc 65%,#ffffff 68%,#eadff3 70%);box-shadow:0 8px 0 #fff8,0 17px 25px #69467423;transform:translateY(6%)}
+#hint{font-size:15px;position:relative;pointer-events:none;z-index:2}#num{display:inline-block;border-radius:18px;background:#ffffffb3;padding:5px 12px;margin-left:8px;color:var(--pop)}
+nav{display:flex;gap:10px;width:100%;max-width:478px;margin-top:2.4vh;z-index:3}nav button{flex:1;min-width:0;border-radius:24px;padding:5px 0 10px;font-size:clamp(13px,3.5vw,16px)}
+nav i{display:block;height:clamp(44px,8vh,78px);width:100%;margin:auto;background:url(menu.webp) var(--x) center/300% auto no-repeat}
+nav button[aria-pressed=true]{border-color:var(--pop);background:white;box-shadow:0 4px var(--pop);transform:translateY(-4px)}
+@media(max-height:540px){small{display:none}h1{font-size:22px}main{padding:5px}nav{margin-top:6px}nav button{padding:5px}nav i{display:none}canvas{width:min(98%,57dvh)}}
+
+#wrap{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:1.3vh;font-size:14px}#wrap button{padding:8px 16px}#wax{background:var(--pop);color:white}#clear{font-size:13px}#wrap output{min-width:90px}#wax:disabled{opacity:.65}#num{font-size:13px}
+nav i{width:min(85%,8.8vh);height:min(8.8vh,23vw)}
+@media(max-height:690px){nav i{height:40px;width:44px}nav{margin-top:10px}small{margin-top:5px}#hint{font-size:13px}#wrap{margin-top:6px}canvas{width:min(110%,57dvh)}}
+@media(max-height:530px){#wrap{position:absolute;top:13%;right:8px;flex-direction:column;gap:3px}#wrap button{padding:5px 10px}canvas{width:min(90%,53dvh)}}
+#mix{z-index:4;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:1.6vh;width:100%}#mix button{display:flex;align-items:center;gap:4px;padding:6px 10px;font-size:13px;white-space:nowrap}#mix i{width:21px;height:21px;display:block;position:relative}
+#mix .p{border-radius:50%;background:radial-gradient(circle at 33% 25%,white 9%,#f8ddf2 22%,#bf99da 56%,#faedff 82%);box-shadow:inset -1px -1px 2px #975385}
+#mix .f{background:radial-gradient(circle at 30% 30%,#fffbef,#ff96b9);border-radius:45%;transform:rotate(-24deg);box-shadow:4px 2px 0 -1px #96e3dc,-4px 3px 0 -1px #ffc966}
+#mix .s{clip-path:polygon(50% 0,63% 34%,100% 39%,72% 62%,79% 100%,50% 80%,18% 100%,26% 62%,0 39%,37% 34%);background:linear-gradient(140deg,#f8912f,#ffea60,#da6c15)}
+#mix button:active{background:var(--bg)}nav{margin-top:1.6vh}#stage{isolation:isolate}#stage canvas{width:min(109%,55dvh)}#stage:before{width:min(94%,47dvh)}
+@media(max-width:405px){#mix button{padding:6px;font-size:12px}#mix i{width:16px;height:16px}}
+@media(max-height:720px){#stage canvas{width:min(109%,48dvh)}#stage:before{width:min(85%,43dvh)}small{margin-top:0}#mix,nav{margin-top:8px}}
+</style><main><header><b>✿ 橘子捏捏屋</b><button id=sound aria-label="音效开关"><svg viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3Z"/><path id=wave d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button><button id=reset aria-label="重新捏"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button></header>
+<small></small><h1></h1><div id=wrap><button id=wax>＋ 裹一层蜡</button><output></output><button id=clear>去蜡</button></div><div id=stage><canvas width=500 height=500 aria-label="按住揉捏，向外拖动拉丝"></canvas></div><div id=hint><span></span><b id=num></b></div>
+<div id=mix><button><i class=p></i>珍珠</button><button><i class=f></i>泡沫球</button><button><i class=s></i>星星片</button><button>清空配料</button></div><nav><button><i style="--x:0%"></i>蓝莓布朗尼</button><button><i style="--x:50%"></i>巧克力流心</button><button><i style="--x:100%"></i>火辣脆皮</button></nav></main><script src="main.js?v=2"></script></html>
